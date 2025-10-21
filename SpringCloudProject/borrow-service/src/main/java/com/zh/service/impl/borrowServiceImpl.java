@@ -6,6 +6,8 @@ import com.zh.entity.User;
 import com.zh.entity.userBorrowDetail;
 import com.zh.mapper.borrowMapper;
 import com.zh.service.borrowService;
+import com.zh.service.client.BookClient;
+import com.zh.service.client.UserClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
@@ -22,14 +24,20 @@ public class borrowServiceImpl implements borrowService {
     @Autowired
     RestTemplate restTemplate;
 
+    @Autowired
+    UserClient userClient;
+
+    @Autowired
+    BookClient bookClient;
+
     @Override
     public userBorrowDetail getUserBorrowDetailByUid(int uid) {
         List<Borrow> borrowList=bm.getBorrowByUid(uid);
 
-        User user=restTemplate.getForObject("http://userservice/user/"+uid, User.class);
+        User user=userClient.getUserByUid(uid);
 
         List<Book> bookList = borrowList.stream()
-                .map(b->restTemplate.getForObject("http://bookservice/book/"+b.getBid(), Book.class))
+                .map(b->bookClient.findBookById(b.getBid()))
                 .collect(Collectors.toList());
         return new userBorrowDetail(user,bookList);
     }
