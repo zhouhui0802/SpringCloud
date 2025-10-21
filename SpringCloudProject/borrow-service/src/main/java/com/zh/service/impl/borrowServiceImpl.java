@@ -19,17 +19,17 @@ public class borrowServiceImpl implements borrowService {
     @Autowired
     borrowMapper bm;
 
+    @Autowired
+    RestTemplate restTemplate;
+
     @Override
     public userBorrowDetail getUserBorrowDetailByUid(int uid) {
         List<Borrow> borrowList=bm.getBorrowByUid(uid);
 
-        //通过RestTemplate支持多种方式的远程调用
-        RestTemplate restTemplate=new RestTemplate();
-
-        User user=restTemplate.getForObject("http://localhost:8301/user/"+uid, User.class);
+        User user=restTemplate.getForObject("http://userservice/user/"+uid, User.class);
 
         List<Book> bookList = borrowList.stream()
-                .map(b->restTemplate.getForObject("http://localhost:8101/book/"+b.getBid(), Book.class))
+                .map(b->restTemplate.getForObject("http://bookservice/book/"+b.getBid(), Book.class))
                 .collect(Collectors.toList());
         return new userBorrowDetail(user,bookList);
     }
