@@ -1,0 +1,18 @@
+server:
+  port: 8802
+spring:
+  application:
+    name: eurekaserver
+eureka:
+  instance:
+    hostname: eureka02
+  #主机改为eureka01
+  #开启之前需要修改一下客户端的设置
+  client:
+    # 作为服务器端的角色，不需要获取服务端，改为false
+    fetch-registry: false
+    # 暂时不需要将自己也注册到Eureka
+    # 去掉 register-with-eureka false 选项  这样让eureka服务器注册到其他eureka服务器上，这样才能相互启用
+    #将eureka的服务指向自己
+    service-url:
+      defaultZone: http://eureka01:8801/eureka

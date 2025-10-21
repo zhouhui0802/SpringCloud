@@ -18,6 +18,7 @@ public class bookController {
 
     @RequestMapping("/book/{bid}")
     public Book findBookById(@PathVariable("bid") int bid){
+
         return bookservice.getBookById(bid);
     }
 }

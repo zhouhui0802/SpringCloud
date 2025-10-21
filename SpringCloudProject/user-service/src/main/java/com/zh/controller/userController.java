@@ -15,6 +15,7 @@ public class userController {
 
     @RequestMapping("/user/{uid}")
     public User getUserByUid(@PathVariable("uid") int uid) {
+        System.out.println("userController被调用了");
         return us.getUserById(uid);
     }
 }
