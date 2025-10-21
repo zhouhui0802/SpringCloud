@@ -9,6 +9,8 @@
     <file url="file://$PROJECT_DIR$/SpringCloudProject/common-service/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/SpringCloudProject/eureka-server/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/SpringCloudProject/eureka-server/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/SpringCloudProject/hystrix-dashboard/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/SpringCloudProject/hystrix-dashboard/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/SpringCloudProject/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/SpringCloudProject/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/SpringCloudProject/user-service/src/main/java" charset="UTF-8" />

@@ -52,5 +52,9 @@
             <version>2.2.10.RELEASE</version>
         </dependency>  <!--服务熔断，之前使用的，现在的SpringCloud中已经不再维护了-->
 
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
     </dependencies>
 </project>

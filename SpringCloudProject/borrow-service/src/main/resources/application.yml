@@ -15,3 +15,11 @@ eureka:
 feign:
   circuitbreaker:
     enabled: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+
+# 访问地址  http://localhost:8900/hystrix
+# 操作流： http://localhost:8201/actuator/hystrix.stream borrowservice监视

@@ -1,0 +1,10 @@
+server:
+  port: 8900
+spring:
+  cloud:
+    compatibility-verifier:
+      enabled: false
+hystrix:
+  dashboard:
+    # 将localhost加入到白名单 默认是不允许的
+    proxy-stream-allow-list: "localhost"

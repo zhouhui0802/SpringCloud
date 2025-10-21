@@ -12,6 +12,7 @@
         <module name="book-service" />
         <module name="eureka-server" />
         <module name="borrow-service" />
+        <module name="hystrix-dashboard" />
       </profile>
     </annotationProcessing>
   </component>
