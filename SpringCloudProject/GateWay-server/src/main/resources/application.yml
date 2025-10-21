@@ -1,0 +1,22 @@
+server:
+  port: 8500
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8801/eureka,http://localhost:8802/eureka
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      routes:  #配置路由 注意这里是一个列表，每一项包含了很多信息
+      - id: borrow-service #路由名称
+        uri: lb://borrowservice # 路由的地址 lb表示使用负载均衡到微服务，可以使用http转发
+        predicates: # 路由规则，断言什么请求会被路由
+         - Path=/borrow/** # 只要是访问这个路径，一律被路由指定到上面的服务
+      - id: book-service #路由名称
+        uri: lb://bookservice # 路由的地址 lb表示使用负载均衡到微服务，可以使用http转发
+        predicates: # 路由规则，断言什么请求会被路由
+         - Path=/book/** # 只要是访问这个路径，一律被路由指定到上面的服务
+        filters:  #添加过滤器
+          - AddRequestHeader=Test, zhouhui  #增加请求头信息，其他过滤参考帮助文档
