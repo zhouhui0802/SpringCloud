@@ -1,0 +1,15 @@
+server:
+  port: 8700
+spring:
+  application:
+    name: configserver
+  cloud:
+    config:
+      server:
+        git:
+          uri: file:///D:/TestGit  # file: 文件格式在windows中的用法
+          default-label: master  #这里为自己设置的分支
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8801/eureka, http://localhost:8802/eureka
