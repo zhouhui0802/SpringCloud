@@ -2,13 +2,13 @@ server:
   port: 8101
 spring:
   application:
-    name: bookservice
+    name: book-service
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost:3306/springcloud
     username: root
     password: 123456   # 这是mybatis-spring-boot-starter的写法
-eureka:
-  client:
-    service-url:
-      defaultZone: http://localhost:8888/eureka
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848 # 配置Nacos注册服务中心

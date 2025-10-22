@@ -1,8 +1,15 @@
 server:
   port: 8201
 spring:
+  application:
+    name: borrow-service
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost:3306/springcloud
     username: root
     password: 123456   # 这是mybatis-spring-boot-starter的写法
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848 # 配置Nacos注册服务中心
+        ephemeral: false  # 区分临时分区和非临时分区

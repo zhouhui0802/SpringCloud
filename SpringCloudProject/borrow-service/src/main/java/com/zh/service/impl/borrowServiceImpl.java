@@ -6,10 +6,13 @@ import com.zh.entity.User;
 import com.zh.entity.userBorrowDetail;
 import com.zh.mapper.borrowMapper;
 import com.zh.service.borrowService;
+import com.zh.service.client.BookClient;
+import com.zh.service.client.UserClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
+import javax.annotation.Resource;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -19,17 +22,24 @@ public class borrowServiceImpl implements borrowService {
     @Autowired
     borrowMapper bm;
 
+    @Resource
+    UserClient userClient;
+
+    @Resource
+    BookClient bookClient;
+
+
     @Override
     public userBorrowDetail getUserBorrowDetailByUid(int uid) {
         List<Borrow> borrowList=bm.getBorrowByUid(uid);
 
         //通过RestTemplate支持多种方式的远程调用
-        RestTemplate restTemplate=new RestTemplate();
+        //RestTemplate restTemplate=new RestTemplate();
 
-        User user=restTemplate.getForObject("http://localhost:8301/user/"+uid, User.class);
+        User user=userClient.getUserById(uid);
 
         List<Book> bookList = borrowList.stream()
-                .map(b->restTemplate.getForObject("http://localhost:8101/book/"+b.getBid(), Book.class))
+                .map(b->bookClient.getBookById(b.getBid()))
                 .collect(Collectors.toList());
         return new userBorrowDetail(user,bookList);
     }

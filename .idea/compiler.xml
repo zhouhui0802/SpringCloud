@@ -13,5 +13,10 @@
         <module name="borrow-service" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="eureka-server" target="1.8" />
+      <module name="GateWay-server" target="1.8" />
+      <module name="hystrix-dashboard" target="1.8" />
+    </bytecodeTargetLevel>
   </component>
 </project>
