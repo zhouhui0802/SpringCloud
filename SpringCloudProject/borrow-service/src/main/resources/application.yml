@@ -13,3 +13,8 @@ spring:
       discovery:
         server-addr: localhost:8848 # 配置Nacos注册服务中心
         ephemeral: false  # 区分临时分区和非临时分区
+        cluster-name: beijing # 修改为北京地区的集群
+        weight: 0.5 #在同一个区域内，越大优先调用，默认值为1
+    loadbalancer:
+      nacos:
+        enabled: true
