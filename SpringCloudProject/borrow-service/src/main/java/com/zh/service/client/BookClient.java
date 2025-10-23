@@ -11,5 +11,9 @@ public interface BookClient {
     @RequestMapping("/book/{bid}")
     Book getBookById(@PathVariable("bid") int bid);
 
+    @RequestMapping("/book/remain/{bid}")
+    public int bookRemain(@PathVariable("bid") int bid);
 
+    @RequestMapping("/book/borrow/{bid}")
+    public boolean bookBorrow(@PathVariable("bid") int bid);
 }

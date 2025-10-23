@@ -20,4 +20,15 @@ public class bookController {
     public Book findBookById(@PathVariable("bid") int bid){
         return bookservice.getBookById(bid);
     }
+
+    @RequestMapping("/book/remain/{bid}")
+    public int bookRemain(@PathVariable("bid") int bid){
+        return bookservice.getRemain(bid);
+    }
+
+    @RequestMapping("/book/borrow/{bid}")
+    public boolean bookBorrow(@PathVariable("bid") int bid){
+        int remain = bookservice.getRemain(bid);
+        return bookservice.setRemain(bid,remain-1);
+    }
 }

@@ -1,5 +1,6 @@
 package com.zh.controller;
 
+import com.alibaba.fastjson.JSONObject;
 import com.zh.entity.userBorrowDetail;
 import com.zh.service.borrowService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,5 +17,22 @@ public class borrowController {
     @RequestMapping("/borrow/{uid}")
     public userBorrowDetail borrow(@PathVariable int uid) {
         return borrowservice.getUserBorrowDetailByUid(uid);
+    }
+
+/*    @RequestMapping("/borrow/{uid}")
+    public userBorrowDetail borrow2(@PathVariable int uid) {
+        return borrowservice.getUserBorrowDetailByUid(uid);
+    }*/
+
+    @RequestMapping("/borrow/take/{uid}/{bid}")
+    JSONObject borrow(@PathVariable("uid") int uid, @PathVariable("bid") int bid) {
+        borrowservice.doBorrow(uid,bid);
+
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("code",200);
+        jsonObject.put("msg","success");
+        jsonObject.put("success",true);
+
+        return jsonObject;
     }
 }

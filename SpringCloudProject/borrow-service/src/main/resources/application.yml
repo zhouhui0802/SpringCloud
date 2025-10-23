@@ -18,6 +18,13 @@ spring:
     loadbalancer:
       nacos:
         enabled: true
-    sentinel:
-      transport:
-        dashboard: localhost:8858
+#    sentinel:
+#      transport:
+#        dashboard: localhost:8858
+#      web-context-unify: false  # 监控的方法可以进行不同的链路控制
+seata:
+  service:
+    vgroup-mapping:
+      borrow-service-seata-service-group: default #默认分组为 应用名称-seata-service-group
+    grouplist:
+      default: localhost:8868

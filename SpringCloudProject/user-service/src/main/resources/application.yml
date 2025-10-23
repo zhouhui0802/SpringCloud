@@ -10,6 +10,12 @@ spring:
     nacos:
       discovery:
         server-addr: localhost:8848 # 配置Nacos注册服务中心
-    sentinel:
-      transport:
-        dashboard: localhost:8858
+#    sentinel:
+#      transport:
+#        dashboard: localhost:8858  暂时不用监控
+seata:
+  service:
+    vgroup-mapping:
+      user-service-seata-service-group: default #默认分组为 应用名称-seata-service-group
+    grouplist:
+      default: localhost:8868

@@ -16,4 +16,14 @@ public class userServiceImpl implements userService {
     public User getUserById(int uid) {
         return um.getUserById(uid);
     }
+
+    @Override
+    public int getRemain(int uid) {
+        return um.getUserBookRemain(uid);
+    }
+
+    @Override
+    public boolean setRemain(int uid, int remain) {
+        return um.updateBookCount(uid,remain)>0;
+    }
 }

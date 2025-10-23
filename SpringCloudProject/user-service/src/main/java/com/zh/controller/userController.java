@@ -25,4 +25,15 @@ public class userController {
         System.out.println(name);
         return us.getUserById(uid);
     }
+
+    @RequestMapping("/user/remain/{uid}")
+    public int userRemain(@PathVariable("uid") int uid) {
+        return us.getRemain(uid);
+    }
+
+    @RequestMapping("/user/borrow/{uid}")
+    public boolean userBorrow(@PathVariable("uid") int uid) {
+        int remain = us.getRemain(uid);
+        return us.setRemain(uid,remain-1);
+    }
 }

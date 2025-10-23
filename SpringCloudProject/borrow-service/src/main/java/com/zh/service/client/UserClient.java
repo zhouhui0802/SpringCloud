@@ -10,4 +10,10 @@ public interface UserClient {
 
     @RequestMapping("/user/{uid}")
     User getUserById(@PathVariable("uid") int uid);
+
+    @RequestMapping("/user/remain/{uid}")
+    public int userRemain(@PathVariable("uid") int uid);
+
+    @RequestMapping("/user/borrow/{uid}")
+    public boolean userBorrow(@PathVariable("uid") int uid);
 }

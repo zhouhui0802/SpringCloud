@@ -19,4 +19,14 @@ public class bookServiceImpl implements bookService {
     public Book getBookById(int bid) {
         return bm.getBookById(bid);
     }
+
+    @Override
+    public int getRemain(int bid) {
+        return bm.getRemain(bid);
+    }
+
+    @Override
+    public boolean setRemain(int bid, int count) {
+        return bm.setRemain(bid,count)>0;
+    }
 }

@@ -11,6 +11,13 @@ spring:
       discovery:
         server-addr: localhost:8848 # 配置Nacos注册服务中心
         # namespace: aebb1b22-5714-480e-9178-b6be9556eb9c 注册到自己注册到空间
-    sentinel:
-      transport:
-        dashboard: localhost:8858
+#    sentinel:
+#      transport:
+#        dashboard: localhost:8858
+
+seata:
+  service:
+    vgroup-mapping:  #对事务组做映射
+      book-service-seata-service-group: default #默认分组为 应用名称-seata-service-group
+    grouplist:
+      default: localhost:8868
