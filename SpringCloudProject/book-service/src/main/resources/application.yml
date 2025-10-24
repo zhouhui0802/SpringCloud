@@ -12,3 +12,7 @@ spring:
 #  client:
 #    service-url:
 #      defaultZone: http://localhost:8888/eureka
+  session:
+    store-type: redis
+  redis:
+    host: 127.0.0.1
