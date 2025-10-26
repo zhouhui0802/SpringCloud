@@ -10,8 +10,12 @@
         <module name="common-service" />
         <module name="user-service" />
         <module name="book-service" />
+        <module name="ShardingTest" />
         <module name="borrow-service" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="auth-server" target="1.8" />
+    </bytecodeTargetLevel>
   </component>
 </project>
