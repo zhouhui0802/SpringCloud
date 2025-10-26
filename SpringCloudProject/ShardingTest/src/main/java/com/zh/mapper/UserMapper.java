@@ -5,12 +5,17 @@ import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
+import java.util.List;
+
 @Mapper
 public interface UserMapper {
 
-    @Select("select * from db_user where id=#{id}")
+    @Select("select * from test where id=#{id}")
     User getUserById(int id);
 
-    @Insert("insert into db_user(id,name,passwd) values(#{id},#{name},#{passwd})")
+    @Insert("insert into test(id,name,passwd) values(#{id},#{name},#{passwd})")
     int addUser(User user);
+
+    @Select("select * from test where id between #{start} and #{end}")
+    List<User> getUserByRange(int start, int end);
 }
