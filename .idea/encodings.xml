@@ -3,6 +3,8 @@
   <component name="Encoding">
     <file url="file://$PROJECT_DIR$/SpringCloudProject/RabbitMqNoSpring/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/SpringCloudProject/RabbitMqNoSpring/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/SpringCloudProject/RabbitMqWithSpring/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/SpringCloudProject/RabbitMqWithSpring/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/SpringCloudProject/book-service/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/SpringCloudProject/book-service/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/SpringCloudProject/borrow-service/src/main/java" charset="UTF-8" />

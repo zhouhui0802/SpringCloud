@@ -12,6 +12,7 @@
         <module name="RabbitMqNoSpring" />
         <module name="book-service" />
         <module name="borrow-service" />
+        <module name="RabbitMqWithSpring" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
