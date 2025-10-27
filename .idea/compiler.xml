@@ -9,9 +9,13 @@
         <outputRelativeToContentRoot value="true" />
         <module name="common-service" />
         <module name="user-service" />
+        <module name="RabbitMqNoSpring" />
         <module name="book-service" />
         <module name="borrow-service" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="ShardingTest" target="1.8" />
+    </bytecodeTargetLevel>
   </component>
 </project>
